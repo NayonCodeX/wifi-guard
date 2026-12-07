@@ -173,6 +173,7 @@ footer a:hover{text-decoration:underline}
 <div class="score-num"><span id="scoreNum">0</span>/100</div>
 <div id="verdict" style="color:var(--muted);margin-top:6px">চেকলিস্ট শুরু করুন</div>
 <div class="meter" style="max-width:420px;margin:16px auto 0"><i id="scoreBar"></i></div>
+<div class="row" style="justify-content:center"><button type="button" class="secondary" onclick="copyScore()">📋 স্কোর কপি করুন</button></div>
 </div>
 </section>
 
@@ -193,7 +194,7 @@ footer a:hover{text-decoration:underline}
 </main>
 
 <footer>
-<p><b>Made by Nayon Ahamed (NayonCodeX)</b></p>
+<p><b>Made by Nayon Ahamed · NayonCodeX</b></p>
 <p>GitHub: <a href="https://github.com/NayonCodeX">github.com/NayonCodeX</a> &nbsp;•&nbsp; Facebook: <a href="https://www.facebook.com/NayonAhamedOfficial">Nayon Ahamed</a></p>
 <p style="margin-top:8px">WiFi Guard • নিজের নেটওয়ার্ক, নিজের সুরক্ষা</p>
 </footer>
@@ -229,6 +230,15 @@ function copyGen(){
   const g=document.getElementById('gen').textContent;
   if(!g){alert('আগে "শক্তিশালী পাসওয়ার্ড বানান" চাপুন');return;}
   navigator.clipboard&&navigator.clipboard.writeText(g).then(()=>alert('কপি হয়েছে!'));
+}
+function copyScore(){
+  const boxes=list.querySelectorAll('input');
+  const done=[];boxes.forEach((b,i)=>{if(b.checked)done.push('✓ '+items[i][0]);});
+  const score=document.getElementById('scoreNum').textContent;
+  const verdict=document.getElementById('verdict').textContent;
+  const text='WiFi Guard — আমার বাড়ির WiFi সিকিউরিটি স্কোর: '+score+'/100\n'+verdict+'\nচেক করা হয়েছে: '+done.length+'/'+items.length+'\n'+done.join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>alert('স্কোর কপি হয়েছে!')).catch(()=>alert(text));}
+  else alert(text);
 }
 const items=[
  ['রাউটারের ডিফল্ট admin পাসওয়ার্ড বদলেছি','admin/admin এর মতো ডিফল্ট পাসওয়ার্ড আর নেই'],
